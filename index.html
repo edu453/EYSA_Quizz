@@ -105,10 +105,10 @@ footer{text-align:center;font-size:.78rem;color:var(--muted);padding-top:24px;fo
 
   <!-- 1. DETAILS -->
   <section id="v-details" class="panel">
-    <h1>Answer all 10 right. <em>Unlock 10% off.</em></h1>
+    <h1>Score 8 or more. <em>Unlock 10% off.</em></h1>
     <p class="kicker">Are we alone? And what powers a spacecraft?</p>
-    <p class="lead">Ten questions on the search for life beyond Earth and the electronics that run spacecraft. Get every question right and we'll email you a 10% off code for EYSA courses and eBooks. Each question has its own 2-minute timer.</p>
-    <ul class="rules"><li>10 questions</li><li>7 core · 3 medium</li><li>2:00 per question</li><li>10/10 = coupon</li></ul>
+    <p class="lead">Ten questions on the search for life beyond Earth and the electronics that run spacecraft. Get 8 or more right and we'll email you a 10% off code for EYSA courses and eBooks. Each question has its own 2-minute timer.</p>
+    <ul class="rules"><li>10 questions</li><li>7 core · 3 medium</li><li>2:00 per question</li><li>8+ correct = coupon</li></ul>
     <form id="f" novalidate>
       <label class="f" for="name">Full name
         <input id="name" type="text" autocomplete="name" placeholder="e.g. Priya Shah" required></label>
@@ -170,19 +170,18 @@ footer{text-align:center;font-size:.78rem;color:var(--muted);padding-top:24px;fo
 // Your Google Apps Script Web App URL (ends in /exec).
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc0o4TxrPjXpHnQkOqFJtvrEL5Nvo9hKYiJamBd4E8IjoiB01oiAJDsKTU_xTD6YSmaA/exec";
 const SECONDS_PER_QUESTION = 120;
-// 10 questions. "answer" = position of the correct option, counting from 0.
-// Apps Script ANSWER_KEY must match: [1, 1, 1, 0, 0, 0, 1, 1, 0, 0]
+// 10 questions. The correct answers live only in Apps Script (ANSWER_KEY), never in this page.
 const QUESTIONS = [
-  {"level":"Core","topic":"Extraterrestrial Life","q":"What is the main goal of searching for extraterrestrial life?","options":["Finding new planets","Discovering life beyond Earth","Building rockets","Studying stars only"],"answer":1,"explain":"The search for extraterrestrial life aims to discover whether life exists beyond Earth."},
-  {"level":"Core","topic":"Extraterrestrial Life","q":"What is the habitable zone of a planet?","options":["The area where life is impossible","The region where liquid water could exist on a planet's surface","The hottest region of space","The centre of a galaxy"],"answer":1,"explain":"The habitable zone is the region around a star where liquid water could exist on a planet's surface."},
-  {"level":"Core","topic":"Extraterrestrial Life","q":"Which planet in our solar system is considered a promising place to search for signs of past microbial life?","options":["Venus","Mars","Mercury","Jupiter"],"answer":1,"explain":"Mars once had liquid water, making it a promising place to look for signs of past microbial life."},
-  {"level":"Core","topic":"Extraterrestrial Life","q":"What is SETI mainly focused on?","options":["Searching for signals from extraterrestrial intelligence","Studying earthquakes","Exploring oceans","Studying the Sun"],"answer":0,"explain":"SETI stands for the Search for Extraterrestrial Intelligence and looks for signals from intelligent life."},
-  {"level":"Medium","topic":"Extraterrestrial Life","q":"What are biosignatures?","options":["Signs that may indicate the presence of life","Types of spaceships","Signals from satellites","Names of distant galaxies"],"answer":0,"explain":"Biosignatures are signs, such as certain gases or chemicals, that may indicate the presence of life."},
-  {"level":"Core","topic":"Space Electronics","q":"Why are semiconductors important in satellites?","options":["Communication and data processing","Producing oxygen","Making clouds","Producing water"],"answer":0,"explain":"Semiconductor chips power a satellite's communication and data processing systems."},
-  {"level":"Core","topic":"Computer Basics","q":"Which component is known as the brain of a computer?","options":["Mouse","CPU","Keyboard","Monitor"],"answer":1,"explain":"The CPU (Central Processing Unit) is called the brain of a computer because it processes instructions."},
-  {"level":"Core","topic":"Space Electronics","q":"What do solar panels on spacecraft convert into electricity?","options":["Sound","Sunlight","Wind","Water"],"answer":1,"explain":"Solar panels use semiconductor cells to convert sunlight into electricity."},
-  {"level":"Medium","topic":"Space Electronics","q":"Why do spacecraft need special semiconductor chips?","options":["To withstand radiation and extreme temperatures","To look attractive","To increase weight","To produce fuel"],"answer":0,"explain":"Space chips must be radiation-hardened and handle extreme temperatures to work reliably in space."},
-  {"level":"Medium","topic":"Space Electronics","q":"What can happen if the electronic chips of a spacecraft stop working?","options":["Control systems may fail","Speed automatically increases","Fuel increases","Communication improves"],"answer":0,"explain":"Spacecraft control systems depend on electronic chips, so a chip failure can cause them to fail."}
+  {"level":"Core","topic":"Extraterrestrial Life","q":"What is the main goal of searching for extraterrestrial life?","options":["Finding new planets","Discovering life beyond Earth","Building rockets","Studying stars only"]},
+  {"level":"Core","topic":"Extraterrestrial Life","q":"What is the habitable zone of a planet?","options":["The area where life is impossible","The region where liquid water could exist on a planet's surface","The hottest region of space","The centre of a galaxy"]},
+  {"level":"Core","topic":"Extraterrestrial Life","q":"Which planet in our solar system is considered a promising place to search for signs of past microbial life?","options":["Venus","Mars","Mercury","Jupiter"]},
+  {"level":"Core","topic":"Extraterrestrial Life","q":"What is SETI mainly focused on?","options":["Searching for signals from extraterrestrial intelligence","Studying earthquakes","Exploring oceans","Studying the Sun"]},
+  {"level":"Medium","topic":"Extraterrestrial Life","q":"What are biosignatures?","options":["Signs that may indicate the presence of life","Types of spaceships","Signals from satellites","Names of distant galaxies"]},
+  {"level":"Core","topic":"Space Electronics","q":"Why are semiconductors important in satellites?","options":["Communication and data processing","Producing oxygen","Making clouds","Producing water"]},
+  {"level":"Core","topic":"Computer Basics","q":"Which component is known as the brain of a computer?","options":["Mouse","CPU","Keyboard","Monitor"]},
+  {"level":"Core","topic":"Space Electronics","q":"What do solar panels on spacecraft convert into electricity?","options":["Sound","Sunlight","Wind","Water"]},
+  {"level":"Medium","topic":"Space Electronics","q":"Why do spacecraft need special semiconductor chips?","options":["To withstand radiation and extreme temperatures","To look attractive","To increase weight","To produce fuel"]},
+  {"level":"Medium","topic":"Space Electronics","q":"What can happen if the electronic chips of a spacecraft stop working?","options":["Control systems may fail","Speed automatically increases","Fuel increases","Communication improves"]}
 ];
 /* ==================================== */
 
@@ -325,8 +324,8 @@ async function finish(){
   if (res.ok){
     $("ty-score").innerHTML = `${res.score}<small> / ${res.total}</small>`;
     $("ty-msg").textContent = res.passed
-      ? "Perfect score! Your 10% discount code is on its way to your email."
-      : "Thanks for taking the quiz. You need all 10 correct for the discount code. Better luck next time!";
+      ? "Great score! Your 10% discount code is on its way to your email."
+      : "Thanks for taking the quiz. You need at least 8 correct for the discount code. Better luck next time!";
     $("ty-save").textContent = res.couponSent ? `Sent to ${person.email}. Check your spam folder if you don't see it.` : "Your result has been saved.";
   } else if (/too quickly/.test(res.error || "")){
     $("ty-msg").textContent = "That was too fast to count. Please take the quiz again at a normal pace.";
