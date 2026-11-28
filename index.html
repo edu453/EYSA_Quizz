@@ -193,6 +193,15 @@ let token = null;                  // attempt ID issued by Apps Script
 let sendQueue = Promise.resolve(); // answers are sent strictly in order
 let sendFailed = false;
 
+/* ---------- funnel log (page opened / failures) ---------- */
+function logEvent(event, detail){
+  try {
+    const q = new URLSearchParams({ action:"log", event, detail: detail || "", ua: navigator.userAgent, ref: document.referrer });
+    new Image().src = SCRIPT_URL + "?" + q.toString();
+  } catch (e) {}
+}
+logEvent("opened");
+
 /* ---------- talking to Apps Script ---------- */
 // Step 1: start an attempt (JSONP, because doGet replies with JavaScript).
 function startAttempt(){
@@ -244,6 +253,7 @@ $("f").addEventListener("submit", async e => {
   btn.disabled = true; btn.textContent = "Starting…";
   try { token = await startAttempt(); }
   catch (x) {
+    logEvent("start_failed", String(x && x.message || x));
     $("ferr").textContent = "We couldn't start the quiz. Check your connection and try again.";
     btn.disabled = false; btn.textContent = "Start the quiz";
     return;
@@ -336,6 +346,7 @@ async function finish(){
   } else {
     $("ty-msg").textContent = "We couldn't submit your result. Please check your connection and try again.";
     $("ty-save").textContent = sendFailed ? "Some answers didn't reach our server." : "";
+    logEvent("finish_failed", String(res.error || "unknown"));
     console.error(res.error);
   }
 }
