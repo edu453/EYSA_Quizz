@@ -194,13 +194,37 @@ let sendQueue = Promise.resolve(); // answers are sent strictly in order
 let sendFailed = false;
 
 /* ---------- funnel log (page opened / failures) ---------- */
+// One random ID per phone/browser, so repeat opens by the same person can be grouped.
+const VISITOR_ID = (() => {
+  const make = () => Math.random().toString(36).slice(2, 10);
+  try {
+    let id = localStorage.getItem("eysa_vid");
+    if (!id) { id = make(); localStorage.setItem("eysa_vid", id); }
+    return id;
+  } catch (e) { return make(); }
+})();
 function logEvent(event, detail){
   try {
-    const q = new URLSearchParams({ action:"log", event, detail: detail || "", ua: navigator.userAgent, ref: document.referrer });
+    const q = new URLSearchParams({ action:"log", event, detail: detail || "", ua: navigator.userAgent, ref: document.referrer, vid: VISITOR_ID });
     new Image().src = SCRIPT_URL + "?" + q.toString();
   } catch (e) {}
 }
-logEvent("opened");
+// Count an "opened" only once per tab, and only when the page is actually on screen
+// (Instagram's browser pre-loads pages in the background, which would otherwise count too).
+(function logOpenOnce(){
+  try { if (sessionStorage.getItem("eysa_opened")) return; } catch (e) {}
+  const send = () => {
+    try { sessionStorage.setItem("eysa_opened", "1"); } catch (e) {}
+    logEvent("opened", new URLSearchParams(location.search).get("src") || "");
+  };
+  if (document.visibilityState === "visible") { send(); return; }
+  const onVis = () => {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", onVis);
+    send();
+  };
+  document.addEventListener("visibilitychange", onVis);
+})();
 
 /* ---------- talking to Apps Script ---------- */
 // Step 1: start an attempt (JSONP, because doGet replies with JavaScript).
