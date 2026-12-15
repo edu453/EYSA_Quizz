@@ -86,11 +86,6 @@ input:focus-visible,button:focus-visible,.opt:focus-within{outline:2px solid var
 /* thank-you */
 .score{font-family:var(--display);font-size:3.6rem;line-height:1;color:var(--ink)}
 .score small{font-size:1.3rem;color:var(--muted)}
-.coupon{border:2px dashed var(--star-ink);border-radius:14px;padding:20px;display:grid;gap:12px;background:var(--star);color:var(--star-ink)}
-.coupon .lbl{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.coupon-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.code{font-family:var(--display);font-size:2rem;letter-spacing:.08em;user-select:all}
-.coupon .btn{background:var(--star-ink);box-shadow:none;color:var(--star)}
 .note{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:0}
 footer{text-align:center;font-size:.78rem;color:var(--muted);padding-top:24px;font-family:var(--mono);letter-spacing:.06em}
 @media (prefers-reduced-motion:reduce){.bar i,.opt{transition:none}.clock.low::before{animation:none}}
@@ -105,10 +100,10 @@ footer{text-align:center;font-size:.78rem;color:var(--muted);padding-top:24px;fo
 
   <!-- 1. DETAILS -->
   <section id="v-details" class="panel">
-    <h1>Score 8 or more. <em>Unlock 10% off.</em></h1>
+    <h1>Take the Space Quiz. <em>Join our live webinars.</em></h1>
     <p class="kicker">Are we alone? And what powers a spacecraft?</p>
-    <p class="lead">Ten questions on the search for life beyond Earth and the electronics that run spacecraft. Get 8 or more right and we'll email you a 10% off code for EYSA courses and eBooks. Each question has its own 2-minute timer.</p>
-    <ul class="rules"><li>10 questions</li><li>7 core · 3 medium</li><li>2:00 per question</li><li>8+ correct = coupon</li></ul>
+    <p class="lead">Ten questions on the search for life beyond Earth and the electronics that run spacecraft. When you finish, we'll email you details of our upcoming EYSA webinars with registration links. Each question has its own 2-minute timer.</p>
+    <ul class="rules"><li>10 questions</li><li>7 core · 3 medium</li><li>2:00 per question</li><li>Webinar invite by email</li></ul>
     <form id="f" novalidate>
       <label class="f" for="name">Full name
         <input id="name" type="text" autocomplete="name" placeholder="e.g. Priya Shah" required></label>
@@ -151,14 +146,6 @@ footer{text-align:center;font-size:.78rem;color:var(--muted);padding-top:24px;fo
     <h1 id="ty-title">Thank you!</h1>
     <div class="score" id="ty-score"></div>
     <p class="lead" id="ty-msg"></p>
-    <div class="coupon" id="coupon" hidden>
-      <span class="lbl">Your 10% off coupon</span>
-      <div class="coupon-row">
-        <span class="code" id="code"></span>
-        <button class="btn" id="copy" type="button">Copy code</button>
-      </div>
-      <span>Use it at checkout on any EYSA course or eBook.</span>
-    </div>
     <p class="note" id="ty-save"></p>
   </section>
 
@@ -348,7 +335,6 @@ async function finish(){
   const first = person.name.split(" ")[0];
   $("ty-title").textContent = `Thank you, ${first}!`;
   $("ty-score").innerHTML = "";
-  $("coupon").hidden = true;
   $("ty-msg").textContent = "Checking your answers…";
   $("ty-save").textContent = "Submitting your answers…";
   show("v-thanks");
@@ -363,10 +349,8 @@ async function finish(){
 
   if (res.ok){
     $("ty-score").innerHTML = `${res.score}<small> / ${res.total}</small>`;
-    $("ty-msg").textContent = res.passed
-      ? "Great score! Your 10% discount code is on its way to your email."
-      : "Thanks for taking the quiz. You need at least 8 correct for the discount code. Better luck next time!";
-    $("ty-save").textContent = res.couponSent ? `Sent to ${person.email}. Check your spam folder if you don't see it.` : "Your result has been saved.";
+    $("ty-msg").textContent = "Thanks for taking the quiz! We've emailed you details of our upcoming webinars with registration links.";
+    $("ty-save").textContent = res.emailSent ? `Sent to ${person.email}. Check your spam folder if you don't see it.` : "Your result has been saved.";
   } else if (/too quickly/.test(res.error || "")){
     $("ty-msg").textContent = "That was too fast to count. Please take the quiz again at a normal pace.";
     $("ty-save").textContent = "";
