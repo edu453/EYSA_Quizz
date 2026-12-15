@@ -101,9 +101,9 @@ footer{text-align:center;font-size:.78rem;color:var(--muted);padding-top:24px;fo
   <!-- 1. DETAILS -->
   <section id="v-details" class="panel">
     <h1>Take the Space Quiz. <em>Join our live webinars.</em></h1>
-    <p class="kicker">Are we alone? And what powers a spacecraft?</p>
-    <p class="lead">Ten questions on the search for life beyond Earth and the electronics that run spacecraft. When you finish, we'll email you details of our upcoming EYSA webinars with registration links. Each question has its own 2-minute timer.</p>
-    <ul class="rules"><li>10 questions</li><li>7 core · 3 medium</li><li>2:00 per question</li><li>Webinar invite by email</li></ul>
+    <p class="kicker">How do astronauts train for space on Earth?</p>
+    <p class="lead">Ten questions on analog astronauts, space habitats and how real missions are run. When you finish, we'll email you details of our upcoming EYSA webinars with registration links. Each question has its own 2-minute timer.</p>
+    <ul class="rules"><li>10 questions</li><li>9 core · 1 hard</li><li>2:00 per question</li><li>Webinar invite by email</li></ul>
     <form id="f" novalidate>
       <label class="f" for="name">Full name
         <input id="name" type="text" autocomplete="name" placeholder="e.g. Priya Shah" required></label>
@@ -159,16 +159,16 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc0o4TxrPjXpHnQkOqF
 const SECONDS_PER_QUESTION = 120;
 // 10 questions. The correct answers live only in Apps Script (ANSWER_KEY), never in this page.
 const QUESTIONS = [
-  {"level":"Core","topic":"Extraterrestrial Life","q":"What is the main goal of searching for extraterrestrial life?","options":["Finding new planets","Discovering life beyond Earth","Building rockets","Studying stars only"]},
-  {"level":"Core","topic":"Extraterrestrial Life","q":"What is the habitable zone of a planet?","options":["The area where life is impossible","The region where liquid water could exist on a planet's surface","The hottest region of space","The centre of a galaxy"]},
-  {"level":"Core","topic":"Extraterrestrial Life","q":"Which planet in our solar system is considered a promising place to search for signs of past microbial life?","options":["Venus","Mars","Mercury","Jupiter"]},
-  {"level":"Core","topic":"Extraterrestrial Life","q":"What is SETI mainly focused on?","options":["Searching for signals from extraterrestrial intelligence","Studying earthquakes","Exploring oceans","Studying the Sun"]},
-  {"level":"Medium","topic":"Extraterrestrial Life","q":"What are biosignatures?","options":["Signs that may indicate the presence of life","Types of spaceships","Signals from satellites","Names of distant galaxies"]},
-  {"level":"Core","topic":"Space Electronics","q":"Why are semiconductors important in satellites?","options":["Communication and data processing","Producing oxygen","Making clouds","Producing water"]},
-  {"level":"Core","topic":"Computer Basics","q":"Which component is known as the brain of a computer?","options":["Mouse","CPU","Keyboard","Monitor"]},
-  {"level":"Core","topic":"Space Electronics","q":"What do solar panels on spacecraft convert into electricity?","options":["Sound","Sunlight","Wind","Water"]},
-  {"level":"Medium","topic":"Space Electronics","q":"Why do spacecraft need special semiconductor chips?","options":["To withstand radiation and extreme temperatures","To look attractive","To increase weight","To produce fuel"]},
-  {"level":"Medium","topic":"Space Electronics","q":"What can happen if the electronic chips of a spacecraft stop working?","options":["Control systems may fail","Speed automatically increases","Fuel increases","Communication improves"]}
+  {"level": "Core", "topic": "Analog Missions", "q": "What is the main purpose of an analog space mission?", "options": ["To launch rockets into space", "To simulate space mission conditions on Earth", "To build commercial aircraft", "To operate communication towers"]},
+  {"level": "Core", "topic": "Analog Missions", "q": "Which planet is most commonly used as a reference for analog astronaut missions?", "options": ["Venus", "Jupiter", "Mars", "Mercury"]},
+  {"level": "Core", "topic": "Spacewalks", "q": "What does EVA stand for?", "options": ["Extra Vehicle Assessment", "Extravehicular Activity", "Environmental Vehicle Analysis", "Emergency Velocity Adjustment"]},
+  {"level": "Core", "topic": "Space Agencies", "q": "Which organisation is responsible for India's space programme?", "options": ["DRDO", "NASA", "ISRO", "ESA"]},
+  {"level": "Core", "topic": "Crew Teamwork", "q": "Why is teamwork important during an analog mission?", "options": ["It reduces the need for communication", "It helps crew members complete tasks safely and efficiently", "It eliminates all mission risks", "It reduces the number of crew members"]},
+  {"level": "Core", "topic": "Science", "q": "What is the purpose of scientific experiments during analog missions?", "options": ["To test scientific ideas and collect data", "To entertain crew members", "To increase the mission budget", "To replace astronaut training"]},
+  {"level": "Core", "topic": "Analog Missions", "q": "Which environment is commonly used to simulate Mars-like terrain?", "options": ["Desert", "Shopping centre", "City highway", "Forest resort"]},
+  {"level": "Core", "topic": "Space Habitats", "q": "What is the purpose of a communication system inside a space habitat?", "options": ["To control food preparation", "To maintain contact between crew members and Mission Control", "To generate oxygen", "To measure physical strength"]},
+  {"level": "Core", "topic": "Mission Operations", "q": "What is the main purpose of a mission briefing?", "options": ["To discuss personal hobbies", "To explain mission objectives, responsibilities and safety procedures", "To announce holidays", "To select a spacecraft manufacturer"]},
+  {"level": "Hard", "topic": "Life Support", "q": "During an analog mission, the habitat's CO₂ levels rise above the acceptable safety limit. What should the crew do first?", "options": ["Ignore the warning and continue the experiment", "Follow emergency protocols, verify the readings and notify Mission Control", "Switch off all communication systems", "Open the habitat without checking safety procedures"]}
 ];
 /* ==================================== */
 
